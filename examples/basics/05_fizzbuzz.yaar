@@ -1,0 +1,14 @@
+// FizzBuzz — har interview ka sabse purana meme
+shuru karte hai
+  har ek i mein 1 se 15 {
+    scene ye hai i % 15 == 0 {
+      chillao "FizzBuzz"
+    } ya phir i % 3 == 0 {
+      chillao "Fizz"
+    } ya phir i % 5 == 0 {
+      chillao "Buzz"
+    } warna {
+      chillao i
+    }
+  }
+khatam tata bye bye

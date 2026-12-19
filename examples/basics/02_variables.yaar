@@ -1,0 +1,18 @@
+// Variables aur types — maan lo, sab possible hai
+shuru karte hai
+  maan lo naam = "Raju"
+  maan lo umar = 25
+  maan lo paisa_double = pakka
+  maan lo girlfriend = khaali peeli
+  maan lo hobbies = ["chai", "cricket", "memes"]
+  maan lo profile = { shehar: "Mumbai", job: "Developer" }
+
+  chillao naam, "ki umar hai", umar
+  chillao "Type check:", kya_hai(naam), kya_hai(umar), kya_hai(paisa_double)
+  chillao "Girlfriend:", girlfriend, "(" + kya_hai(girlfriend) + ")"
+  chillao "Hobbies:", hobbies, "-> total", lambai(hobbies)
+  chillao naam, "rehta hai", profile.shehar, "mein aur hai ek", profile["job"]
+
+  umar += 1
+  chillao "Birthday ke baad:", umar
+khatam tata bye bye

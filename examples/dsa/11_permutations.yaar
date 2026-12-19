@@ -1,0 +1,17 @@
+// Backtracking — saare permutations. Choose, explore, un-choose.
+shuru karte hai
+  maan lo answers = []
+  jugaad permute(path, bache) {
+    scene ye hai lambai(bache) == 0 {
+      daal(answers, jodo(path))
+      le beta khaali peeli
+    }
+    har ek i, x mein bache {
+      daal(path, x)                                       // choose
+      permute(path, kaato(bache, 0, i) + kaato(bache, i + 1))  // explore
+      nikaal(path)                                        // un-choose
+    }
+  }
+  permute([], todo("ABC"))
+  chillao answers, "-> total", lambai(answers)
+khatam tata bye bye

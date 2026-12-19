@@ -1,0 +1,24 @@
+// Merge sort — O(n log n). Divide and conquer, angrezon se seekha.
+shuru karte hai
+  jugaad merge(a, b) {
+    maan lo result = []
+    maan lo i = 0
+    maan lo j = 0
+    jab tak hai jaan i < lambai(a) aur j < lambai(b) {
+      scene ye hai a[i] <= b[j] {
+        daal(result, a[i]); i += 1
+      } warna {
+        daal(result, b[j]); j += 1
+      }
+    }
+    le beta result + kaato(a, i) + kaato(b, j)
+  }
+
+  jugaad merge_sort(arr) {
+    scene ye hai lambai(arr) <= 1 { le beta arr }
+    maan lo mid = neeche(lambai(arr) / 2)
+    le beta merge(merge_sort(kaato(arr, 0, mid)), merge_sort(kaato(arr, mid)))
+  }
+
+  chillao merge_sort([38, 27, 43, 3, 9, 82, 10])
+khatam tata bye bye

@@ -1,0 +1,10 @@
+// Palindrome — ulta seedha ek jaisa?
+shuru karte hai
+  har ek shabd_ mein ["naman", "yaar", "malayalam", "chai"] {
+    scene ye hai shabd_ == ulta(shabd_) {
+      chillao shabd_, "-> palindrome hai! ✅"
+    } warna {
+      chillao shabd_, "-> nahi hai (ulta:", ulta(shabd_) + ")"
+    }
+  }
+khatam tata bye bye

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YaarLang playground</title>
+<meta name="claude:search" content="An online playground for YaarLang, a meme programming language with Hinglish meme-phrase keywords like shuru karte hai, maan lo, chillao, scene ye hai and jab tak hai jaan. Write code in a colour-highlighted editor, pick a normal or DSA example program (sorting, BFS, DP), run it and see the output or a roast-style error. Includes a keyword and built-in cheat sheet. Similar to toy esolangs and code sandboxes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sun:light-dark(#ffd23f,#2a1530);--ink:light-dark(#1a1220,#fbeeff);
+  --pink:light-dark(#b5179e,#ff6ad5);--teal:light-dark(#0b7a75,#4fd1c5);
+  --ed:#1d1022;--edink:#f6e9ff;--paper:light-dark(#fffaf0,#1d1022);--line:light-dark(#1a122033,#ffffff22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.top{background:var(--sun)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:16px}
+.lead{margin:6px 0 18px;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+select{font:600 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);max-width:100%}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button.ex[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+#run{background:var(--pink);border-color:var(--pink);color:#fff;padding:0 26px;font-size:16px}
+#run:hover{filter:brightness(1.1)}
+.hint{font-size:14px;opacity:.8}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--ed);color:var(--edink);border-radius:18px;overflow:hidden;box-shadow:0 10px 0 #0000001f;display:flex;flex-direction:column}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:600 14px Inter,sans-serif;background:#ffffff0d}
+.code{position:relative;font:15px/1.6 "JetBrains Mono",ui-monospace,monospace;min-height:440px;flex:1}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:14px 16px;font:inherit;white-space:pre;overflow:auto;tab-size:2;border:0}
+.code pre{pointer-events:none;color:var(--edink)}
+.code textarea{background:transparent;color:transparent;caret-color:#ffd23f;resize:none;outline-offset:-3px}
+.code textarea::selection{background:#ff6ad555}
+.k{color:#ff6ad5;font-weight:600}.s{color:#ffd23f}.n{color:#4fd1c5}.c{color:#9c86a8;font-style:italic}.b{color:#9fb8ff}
+#out{flex:1;margin:0;padding:14px 16px;font:15px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:200px}
+#out .err{color:#ff8a8a}#out .muted{color:#9c86a8}
+.ans{border-top:1px solid #ffffff1a;padding:10px 16px 14px}
+.ans label{display:block;font-size:14px;margin-bottom:6px;color:#d9c6e6}
+.ans textarea{width:100%;min-height:64px;font:16px "JetBrains Mono",monospace;background:#ffffff10;color:var(--edink);border:1px solid #ffffff2a;border-radius:10px;padding:8px}
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.cheat div{background:var(--paper);padding:12px 14px}
+.cheat b{font:600 16px "JetBrains Mono",monospace;color:var(--pink)}
+.cheat span{display:block;font-size:14px;opacity:.75}
+.cheat code{display:block;font:13px "JetBrains Mono",monospace;color:var(--teal);margin-top:4px;overflow-wrap:anywhere}
+footer{font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <h1>YaarLang playground</h1>
+    <p class="lead">The meme programming language. Program <b>shuru karte hai</b> se shuru, <b>khatam tata bye bye</b> pe khatam. Normal programs bhi, DSA bhi. Code likho, <b>Chalao</b> dabao (ya Ctrl+Enter).</p>
+    <div class="bar"><label for="pick" class="hint">Example:</label><select id="pick"></select></div>
+    <div class="grid">
+      <div class="panel">
+        <header><span>program.yaar</span><span class="hint" id="pos">line 1</span></header>
+        <div class="code">
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="YaarLang code"></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <header><span>Output</span><button id="run" type="button">Chalao ▶</button></header>
+        <pre id="out" aria-live="polite"><span class="muted">Yahan output aayega…</span></pre>
+        <div class="ans">
+          <label for="answers">batao() ke jawab — ek line mein ek</label>
+          <textarea id="answers" spellcheck="false">25
+12
+40
+33</textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Cheat sheet</h2>
+    <div class="cheat" id="cheat"></div>
+  </div>
+</section>
+
+<section class="band">
+  <footer class="wrap">YaarLang 2.0 · same interpreter as the <code>yaar</code> command-line tool.</footer>
+</section>
+
+<script src="yaarlang.js"></script>
+<script>if (!window.YaarLang) document.write('<script src="../src/yaarlang.js"><\/script>');</script>
+<script src="examples.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const src = $('src'), hl = $('hl'), out = $('out'), answers = $('answers');
+
+  const CHEAT = [
+    ['shuru karte hai … khatam tata bye bye', 'program ka start aur end', 'shuru karte hai\n  chillao "hi"\nkhatam tata bye bye'],
+    ['maan lo', 'variable banao', 'maan lo umar = 21'],
+    ['chillao', 'print (comma se kai cheezein)', 'chillao "umar:", umar'],
+    ['scene ye hai / ya phir / warna', 'if / else if / else', 'scene ye hai x > 5 { } warna { }'],
+    ['jab tak hai jaan', 'while loop', 'jab tak hai jaan x > 0 { x -= 1 }'],
+    ['har ek … mein', 'for-each (list, shabd, potli)', 'har ek i, x mein list { }'],
+    ['a se b', 'range, dono inclusive', 'har ek i mein 1 se 10 { }'],
+    ['ginti karo ( ; ; )', 'C-style for loop', 'ginti karo (maan lo i = 0; i < 3; i += 1) { }'],
+    ['chal nikal / koi na', 'break / continue', 'scene ye hai i == 3 { chal nikal }'],
+    ['jugaad / le beta', 'function / return', 'jugaad jodo(a, b) { le beta a + b }'],
+    ['pakka / nakko / khaali peeli', 'true / false / null', 'maan lo mast = pakka'],
+    ['aur / ya / !', 'and / or / not (&& || bhi chalega)', 'scene ye hai a aur !b { }'],
+    ['[ ] list', 'index, -1 = aakhri', 'maan lo l = [1, 2]; chillao l[-1]'],
+    ['{ } potli', 'dictionary / hashmap', 'maan lo p = { naam: "Raju" }; p.naam'],
+    ['daal · nikaal', 'stack push · pop', 'daal(stack, 5); nikaal(stack)'],
+    ['aage_daal · pehla_nikaal', 'queue: aage daalo · aage se nikaalo', 'pehla_nikaal(queue)'],
+    ['line_lagao · ulta · kaato', 'sort · reverse · slice', 'line_lagao(l, jugaad (a, b) { le beta b - a })'],
+    ['dhundo · hai_kya · hatao', 'index · contains · remove', 'hai_kya(potli, "naam")'],
+    ['lambai · dabba', 'length · n size ki list (DP)', 'maan lo dp = dabba(n + 1, 0)'],
+    ['todo · jodo', 'split · join', 'jodo(todo("a b", " "), "-")'],
+    ['chaabiyan · maal', 'potli ki keys · values', 'chaabiyan(p)'],
+    ['sabse_bada · sabse_chhota · anant', 'max · min · infinity', 'maan lo best = -anant'],
+    ['neeche · upar · gol · jadd · positive_vibes', 'floor · ceil · round · sqrt · abs', 'neeche(7 / 2)'],
+    ['sankhya · shabd · kya_hai · kismat · batao', 'to number · to string · type · random · input', 'maan lo n = sankhya(batao("n? "))'],
+  ];
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  $('cheat').innerHTML = CHEAT.map(([k, d, e]) => `<div><b>${esc(k)}</b><span>${esc(d)}</span><code>${esc(e)}</code></div>`).join('');
+
+  // --- syntax highlighting
+  const KW = YaarLang.PHRASES.concat(YaarLang.KEYWORDS).sort((a, b) => b.length - a.length).join('|');
+  const BI = 'lambai|daal|nikaal|aage_daal|pehla_nikaal|dabba|line_lagao|ulta|kaato|dhundo|hai_kya|hatao|jodo|todo|chaabiyan|maal|sabse_chhota|sabse_bada|neeche|upar|gol|positive_vibes|jadd|kismat|sankhya|shabd|kya_hai|batao|anant';
+  const RE = new RegExp(`(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|("(?:\\\\.|[^"\\\\\\n])*"?|'(?:\\\\.|[^'\\\\\\n])*'?)|\\b(${KW.replace(/ /g, '[ \\t]+')})\\b|\\b(${BI})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`, 'g');
+  function paint() {
+    const code = src.value;
+    let html = '', last = 0;
+    code.replace(RE, (m, c, s, k, b, n, i) => {
+      html += esc(code.slice(last, i));
+      const cls = c ? 'c' : s ? 's' : k ? 'k' : b ? 'b' : 'n';
+      html += `<span class="${cls}">${esc(m)}</span>`;
+      last = i + m.length;
+      return m;
+    });
+    hl.innerHTML = html + esc(code.slice(last)) + '\n';
+    hl.scrollTop = src.scrollTop; hl.scrollLeft = src.scrollLeft;
+  }
+  function caret() {
+    $('pos').textContent = 'line ' + src.value.slice(0, src.selectionStart).split('\n').length;
+  }
+
+  // --- examples
+  const pick = $('pick');
+  const EX = window.YAAR_EXAMPLES;
+  const group = (g, label) => `<optgroup label="${label}">` + EX.filter((e) => e.group === g).map((e) => `<option value="${esc(e.key)}">${esc(e.title)}</option>`).join('') + '</optgroup>';
+  pick.innerHTML = '<option value="">Apna code</option>' + group('basics', 'Normal programs') + group('dsa', 'DSA');
+  function load(k) {
+    const e = EX.find((x) => x.key === k);
+    if (!e) return;
+    src.value = e.src.trim() + '\n';
+    pick.value = k;
+    paint(); caret(); run(); save();
+  }
+  pick.addEventListener('change', () => load(pick.value));
+
+  // --- run
+  function run() {
+    const queue = answers.value.split('\n');
+    const lines = [];
+    out.innerHTML = '';
+    const t0 = performance.now();
+    try {
+      YaarLang.run(src.value, {
+        output: (s) => lines.push(s),
+        input: (prompt) => {
+          if (!queue.length) return null;
+          const a = queue.shift();
+          lines.push(prompt + a);
+          return a;
+        },
+        maxSteps: 2000000,
+      });
+      out.textContent = lines.join('\n');
+      const done = document.createElement('span');
+      done.className = 'muted';
+      done.textContent = (lines.length ? '\n\n' : '') + `✓ ho gaya (${Math.round(performance.now() - t0)} ms)`;
+      out.appendChild(done);
+    } catch (e) {
+      out.textContent = lines.join('\n') + (lines.length ? '\n\n' : '');
+      const err = document.createElement('span');
+      err.className = 'err';
+      err.textContent = e instanceof YaarLang.YaarError ? e.message : 'Andar ki gadbad: ' + e.message;
+      out.appendChild(err);
+    }
+  }
+  $('run').addEventListener('click', run);
+
+  // --- editor keys
+  src.addEventListener('input', () => { pick.value = ''; paint(); caret(); save(); });
+  src.addEventListener('scroll', () => { hl.scrollTop = src.scrollTop; hl.scrollLeft = src.scrollLeft; });
+  src.addEventListener('click', caret);
+  src.addEventListener('keyup', caret);
+  answers.addEventListener('input', save);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
+  });
+  src.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      src.setRangeText('  ', src.selectionStart, src.selectionEnd, 'end');
+      paint();
+    }
+  });
+
+  // --- keep the code across reloads / new versions
+  let state = {};
+  function save() {
+    state = { code: src.value, answers: answers.value };
+    try { localStorage.setItem('yaarlang-playground-v2', JSON.stringify(state)); } catch {}
+  }
+  window.claude?.hot?.snapshot?.(() => state);
+  function start(data) {
+    let saved = data && data.code ? data : null;
+    if (!saved) { try { saved = JSON.parse(localStorage.getItem('yaarlang-playground-v2') || 'null'); } catch {} }
+    if (saved && saved.code) {
+      src.value = saved.code;
+      if (typeof saved.answers === 'string') answers.value = saved.answers;
+      paint(); caret(); run(); save();
+    } else {
+      load('basics-03_result');
+    }
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

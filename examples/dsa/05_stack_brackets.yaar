@@ -1,0 +1,21 @@
+// Stack — balanced brackets check. Last In, First Out (LIFO)
+shuru karte hai
+  jugaad balanced_hai(s) {
+    maan lo stack = []
+    maan lo jodi = { ")": "(", "]": "[", "}": "{" }
+    har ek c mein s {
+      scene ye hai hai_kya("([{", c) {
+        daal(stack, c)                       // push
+      } ya phir hai_kya(jodi, c) {
+        scene ye hai !stack ya nikaal(stack) != jodi[c] {   // pop
+          le beta nakko
+        }
+      }
+    }
+    le beta lambai(stack) == 0
+  }
+
+  har ek test mein ["{[()]}", "([)]", "((chai))", "(("] {
+    chillao test, "->", balanced_hai(test)
+  }
+khatam tata bye bye

@@ -1,0 +1,18 @@
+// Quick sort — pivot chuno, baaki ko line mein lagao
+shuru karte hai
+  jugaad quick_sort(arr) {
+    scene ye hai lambai(arr) <= 1 { le beta arr }
+    maan lo pivot = arr[0]
+    maan lo chhote = []
+    maan lo bade = []
+    har ek x mein kaato(arr, 1) {
+      scene ye hai x < pivot { daal(chhote, x) } warna { daal(bade, x) }
+    }
+    le beta quick_sort(chhote) + [pivot] + quick_sort(bade)
+  }
+
+  chillao quick_sort([10, 7, 8, 9, 1, 5])
+  // shortcut: built-in sort
+  chillao line_lagao(["Raju", "Babu Rao", "Shyam"])
+  chillao "Ulta order:", line_lagao([3, 1, 2], jugaad (a, b) { le beta b - a })
+khatam tata bye bye

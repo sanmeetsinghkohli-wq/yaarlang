@@ -1,0 +1,24 @@
+// Two Sum — hashmap (potli) se O(n). LeetCode #1, sabka pehla pyaar.
+shuru karte hai
+  jugaad two_sum(nums, target) {
+    maan lo dekha = {}                     // value -> index
+    har ek i, x mein nums {
+      maan lo chahiye = target - x
+      scene ye hai hai_kya(dekha, chahiye) {
+        le beta [dekha[chahiye], i]
+      }
+      dekha[x] = i
+    }
+    le beta []
+  }
+
+  chillao two_sum([2, 7, 11, 15], 9)
+  chillao two_sum([3, 2, 4], 6)
+
+  // Bonus: word frequency count
+  maan lo ginti_potli = {}
+  har ek w mein todo("chai chai biscuit chai samosa biscuit", " ") {
+    ginti_potli[w] = (ginti_potli[w] ya 0) + 1
+  }
+  chillao ginti_potli
+khatam tata bye bye

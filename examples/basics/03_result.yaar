@@ -1,0 +1,18 @@
+// Scene ye hai — exam result wala if/else
+shuru karte hai
+  jugaad result(marks) {
+    scene ye hai marks >= 90 {
+      le beta "Topper! Sharma ji ka beta bhi jal gaya 🔥"
+    } ya phir marks >= 60 {
+      le beta "First class. Ghar pe khana milega."
+    } ya phir marks >= 33 {
+      le beta "Pass ho gaye. Bas itna hi kaafi hai."
+    } warna {
+      le beta "Fail. Chappal ready rakho 🩴"
+    }
+  }
+
+  har ek m mein [95, 72, 40, 12] {
+    chillao m, "->", result(m)
+  }
+khatam tata bye bye

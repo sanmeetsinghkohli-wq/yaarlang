@@ -1,0 +1,7 @@
+// Pahada (multiplication table) — school wali yaadein
+shuru karte hai
+  maan lo number = 7
+  har ek i mein 1 se 10 {
+    chillao number + " x " + i + " = " + number * i
+  }
+khatam tata bye bye

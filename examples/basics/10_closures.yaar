@@ -1,0 +1,26 @@
+// Jugaad bhi value hai — closures aur higher-order functions
+shuru karte hai
+  jugaad counter_banao() {
+    maan lo count = 0
+    le beta jugaad () {
+      count += 1
+      le beta count
+    }
+  }
+  maan lo like_button = counter_banao()
+  like_button(); like_button()
+  chillao "Likes:", like_button()
+
+  jugaad map(list, f) {
+    maan lo naya = []
+    har ek x mein list { daal(naya, f(x)) }
+    le beta naya
+  }
+  jugaad filter(list, f) {
+    maan lo naya = []
+    har ek x mein list { scene ye hai f(x) { daal(naya, x) } }
+    le beta naya
+  }
+  chillao "Squares:", map(1 se 5, jugaad (x) { le beta x * x })
+  chillao "Even:", filter(1 se 10, jugaad (x) { le beta x % 2 == 0 })
+khatam tata bye bye

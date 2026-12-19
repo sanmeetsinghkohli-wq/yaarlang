@@ -1,0 +1,15 @@
+// Kadane's algorithm — maximum subarray sum (stock market ka best phase)
+shuru karte hai
+  jugaad max_subarray(nums) {
+    maan lo best = -anant
+    maan lo abhi = 0
+    har ek x mein nums {
+      abhi = sabse_bada(x, abhi + x)
+      best = sabse_bada(best, abhi)
+    }
+    le beta best
+  }
+  maan lo profit = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+  chillao "Daily profit:", profit
+  chillao "Best streak ka total:", max_subarray(profit)
+khatam tata bye bye

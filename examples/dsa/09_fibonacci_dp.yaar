@@ -1,0 +1,29 @@
+// Dynamic Programming — Fibonacci: memoization vs tabulation
+shuru karte hai
+  maan lo memo = {}
+  jugaad fib(n) {
+    scene ye hai n <= 1 { le beta n }
+    scene ye hai hai_kya(memo, n) { le beta memo[n] }   // yaad hai!
+    memo[n] = fib(n - 1) + fib(n - 2)
+    le beta memo[n]
+  }
+  chillao "fib(50) memo se:", fib(50)
+
+  jugaad fib_table(n) {
+    maan lo dp = dabba(n + 1, 0)
+    dp[1] = 1
+    har ek i mein 2 se n { dp[i] = dp[i - 1] + dp[i - 2] }
+    le beta dp
+  }
+  chillao "Pehle 10:", kaato(fib_table(9), 0)
+
+  // Climbing stairs: 1 ya 2 step — kitne tareeke?
+  jugaad stairs(n) {
+    maan lo dp = dabba(n + 1, 0)
+    dp[0] = 1
+    dp[1] = 1
+    har ek i mein 2 se n { dp[i] = dp[i - 1] + dp[i - 2] }
+    le beta dp[n]
+  }
+  chillao "10 seedhiyan chadhne ke tareeke:", stairs(10)
+khatam tata bye bye

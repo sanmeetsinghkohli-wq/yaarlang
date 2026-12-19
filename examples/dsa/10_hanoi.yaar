@@ -1,0 +1,13 @@
+// Recursion — Tower of Hanoi. Chhoti disk upar, badi neeche.
+shuru karte hai
+  maan lo moves = 0
+  jugaad hanoi(n, se_, tak, beech) {
+    scene ye hai n == 0 { le beta khaali peeli }
+    hanoi(n - 1, se_, beech, tak)
+    moves += 1
+    chillao "Disk " + n + ": " + se_ + " -> " + tak
+    hanoi(n - 1, beech, tak, se_)
+  }
+  hanoi(3, "A", "C", "B")
+  chillao "Total moves:", moves, "(2^3 - 1 = 7, maths kabhi jhooth nahi bolta)"
+khatam tata bye bye

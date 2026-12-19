@@ -1,0 +1,22 @@
+// Binary search — O(log n). Aadha kaato, aadha chhodo.
+shuru karte hai
+  jugaad binary_search(arr, target) {
+    maan lo low = 0
+    maan lo high = lambai(arr) - 1
+    jab tak hai jaan low <= high {
+      maan lo mid = neeche((low + high) / 2)
+      scene ye hai arr[mid] == target {
+        le beta mid
+      } ya phir arr[mid] < target {
+        low = mid + 1
+      } warna {
+        high = mid - 1
+      }
+    }
+    le beta -1
+  }
+
+  maan lo marks = [12, 23, 35, 47, 58, 69, 71, 84, 92]
+  chillao "47 mila index pe:", binary_search(marks, 47)
+  chillao "100 mila index pe:", binary_search(marks, 100), "(-1 = nahi mila, dil toot gaya 💔)"
+khatam tata bye bye

@@ -1,0 +1,18 @@
+// Chai tapri ka bill — potli (dictionary) ka kamaal
+shuru karte hai
+  maan lo menu = { "Cutting chai": 15, "Bun maska": 30, "Vada pav": 25, "Maggi": 50 }
+  maan lo order = ["Cutting chai", "Cutting chai", "Vada pav", "Pizza"]
+  maan lo total = 0
+
+  har ek item mein order {
+    scene ye hai !hai_kya(menu, item) {
+      chillao item + ": bhai yeh tapri hai, restaurant nahi 😤"
+      koi na
+    }
+    total += menu[item]
+    chillao item + ": Rs " + menu[item]
+  }
+  chillao "-" * 24
+  chillao "Total: Rs " + total
+  chillao "Udhaar chalega?", total < 100
+khatam tata bye bye

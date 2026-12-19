@@ -1,0 +1,33 @@
+// Queue + BFS — graph mein shortest path (dosti ka network)
+shuru karte hai
+  maan lo dosti = {
+    Raju: ["Shyam", "Babu"],
+    Shyam: ["Raju", "Totla"],
+    Babu: ["Raju", "Kabira"],
+    Totla: ["Shyam", "Kabira"],
+    Kabira: ["Babu", "Totla", "Anuradha"],
+    Anuradha: ["Kabira"]
+  }
+
+  jugaad bfs(start, end) {
+    maan lo queue = [[start]]          // queue of paths
+    maan lo dekha = { }
+    dekha[start] = pakka
+    jab tak hai jaan queue {
+      maan lo path = pehla_nikaal(queue)   // dequeue
+      maan lo node = path[-1]
+      scene ye hai node == end { le beta path }
+      har ek dost mein dosti[node] {
+        scene ye hai !hai_kya(dekha, dost) {
+          dekha[dost] = pakka
+          daal(queue, path + [dost])       // enqueue
+        }
+      }
+    }
+    le beta khaali peeli
+  }
+
+  maan lo rasta = bfs("Raju", "Anuradha")
+  chillao "Raju se Anuradha tak:", jodo(rasta, " -> ")
+  chillao "Hops:", lambai(rasta) - 1
+khatam tata bye bye

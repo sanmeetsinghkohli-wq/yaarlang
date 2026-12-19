@@ -1,0 +1,31 @@
+// Dijkstra — shortest distance (Mumbai local route planner)
+shuru karte hai
+  maan lo graph = {
+    Churchgate: { Dadar: 10, Bandra: 25 },
+    Dadar: { Bandra: 8, Kurla: 12 },
+    Bandra: { Andheri: 9 },
+    Kurla: { Andheri: 6 },
+    Andheri: { }
+  }
+
+  jugaad dijkstra(start) {
+    maan lo dist = {}
+    har ek station mein graph { dist[station] = anant }
+    dist[start] = 0
+    maan lo pending = chaabiyan(graph)
+    jab tak hai jaan pending {
+      // sabse kam distance wala station chuno
+      maan lo best_i = 0
+      har ek i, s mein pending { scene ye hai dist[s] < dist[pending[best_i]] { best_i = i } }
+      maan lo u = hatao(pending, best_i)
+      har ek v, w mein graph[u] {
+        scene ye hai dist[u] + w < dist[v] { dist[v] = dist[u] + w }
+      }
+    }
+    le beta dist
+  }
+
+  har ek station, d mein dijkstra("Churchgate") {
+    chillao station + ": " + d + " min"
+  }
+khatam tata bye bye

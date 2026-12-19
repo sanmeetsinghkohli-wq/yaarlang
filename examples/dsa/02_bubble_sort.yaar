@@ -1,0 +1,21 @@
+// Bubble sort — O(n^2). Slow hai, par dil se hai.
+shuru karte hai
+  jugaad bubble_sort(list) {
+    maan lo n = lambai(list)
+    ginti karo (maan lo i = 0; i < n - 1; i += 1) {
+      maan lo swap_hua = nakko
+      ginti karo (maan lo j = 0; j < n - 1 - i; j += 1) {
+        scene ye hai list[j] > list[j + 1] {
+          maan lo temp = list[j]
+          list[j] = list[j + 1]
+          list[j + 1] = temp
+          swap_hua = pakka
+        }
+      }
+      scene ye hai !swap_hua { chal nikal }   // already sorted, chill
+    }
+    le beta list
+  }
+
+  chillao bubble_sort([64, 34, 25, 12, 22, 11, 90])
+khatam tata bye bye

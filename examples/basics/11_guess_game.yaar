@@ -1,0 +1,24 @@
+// Number guessing game — terminal mein: node bin/yaar.js examples/basics/11_guess_game.yaar
+shuru karte hai
+  maan lo secret = kismat(1, 50)
+  maan lo koshish = 0
+  chillao "Maine 1 se 50 ke beech ek number socha hai. Guess karo!"
+
+  jab tak hai jaan pakka {
+    maan lo jawab = batao("Tumhara guess: ")
+    scene ye hai jawab == khaali peeli {
+      chillao "Chalo koi na, number tha", secret
+      chal nikal
+    }
+    maan lo guess = sankhya(jawab)
+    koshish += 1
+    scene ye hai guess == secret {
+      chillao "Ye hui na baat! " + koshish + " koshish mein pakad liya! 🎉"
+      chal nikal
+    } ya phir guess < secret {
+      chillao "Thoda upar socho ⬆️"
+    } warna {
+      chillao "Thoda neeche aao ⬇️"
+    }
+  }
+khatam tata bye bye

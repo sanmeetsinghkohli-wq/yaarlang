@@ -1,0 +1,7 @@
+// Star pattern — har coding class ka pehla pyaar
+shuru karte hai
+  maan lo height = 5
+  har ek i mein 1 se height {
+    chillao " " * (height - i) + "*" * (2 * i - 1)
+  }
+khatam tata bye bye

@@ -1,0 +1,35 @@
+// Linked list — potli ke andar potli (node -> next)
+shuru karte hai
+  jugaad node(value) { le beta { value: value, next: khaali peeli } }
+
+  maan lo head = khaali peeli
+  har ek x mein [1, 2, 3, 4, 5] {      // aage se daalo (insert at head)
+    maan lo n = node(x)
+    n.next = head
+    head = n
+  }
+
+  jugaad print_list(h) {
+    maan lo parts = []
+    jab tak hai jaan h != khaali peeli {
+      daal(parts, h.value)
+      h = h.next
+    }
+    chillao jodo(parts, " -> ") + " -> khaali peeli"
+  }
+
+  jugaad reverse(h) {
+    maan lo prev = khaali peeli
+    jab tak hai jaan h != khaali peeli {
+      maan lo agla = h.next
+      h.next = prev
+      prev = h
+      h = agla
+    }
+    le beta prev
+  }
+
+  print_list(head)
+  head = reverse(head)
+  print_list(head)
+khatam tata bye bye

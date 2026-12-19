@@ -1,0 +1,16 @@
+{
+  "name": "yaarlang",
+  "version": "2.0.0",
+  "description": "YaarLang — the meme programming language with Hinglish meme-phrase keywords. DSA bhi, masti bhi.",
+  "main": "src/yaarlang.js",
+  "bin": { "yaar": "bin/yaar.js" },
+  "scripts": {
+    "test": "node --test test/yaarlang.test.js",
+    "repl": "node bin/yaar.js",
+    "guide": "node docs/build-guide.js"
+  },
+  "keywords": ["programming-language", "interpreter", "esolang", "hinglish", "toy-language", "meme", "dsa"],
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "https://github.com/sanmeetsinghkohli-wq/yaarlang.git" },
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+// Sieve of Eratosthenes — primes: jo sirf 1 aur khud se divide hote hain (introverts)
+shuru karte hai
+  jugaad sieve(n) {
+    maan lo prime = dabba(n + 1, pakka)
+    prime[0] = nakko
+    prime[1] = nakko
+    maan lo p = 2
+    jab tak hai jaan p * p <= n {
+      scene ye hai prime[p] {
+        ginti karo (maan lo m = p * p; m <= n; m += p) { prime[m] = nakko }
+      }
+      p += 1
+    }
+    maan lo result = []
+    har ek i, is_prime mein prime { scene ye hai is_prime { daal(result, i) } }
+    le beta result
+  }
+  chillao sieve(60)
+khatam tata bye bye
