@@ -3,7 +3,7 @@ window.YAAR_EXAMPLES = [
   "group": "basics",
   "key": "basics-01_namaste",
   "title": "namaste",
-  "src": "// Pehla program — Hello World, desi style\nshuru karte hai\n  chillao \"Namaste Duniya! 🙏\"\nkhatam tata bye bye\n"
+  "src": "// Pehla program — Hello World, desi style\nshuru karte hai\n  chillao \"Namaste Duniya!\"\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
@@ -15,7 +15,7 @@ window.YAAR_EXAMPLES = [
   "group": "basics",
   "key": "basics-03_result",
   "title": "result",
-  "src": "// Scene ye hai — exam result wala if/else\nshuru karte hai\n  jugaad result(marks) {\n    scene ye hai marks >= 90 {\n      le beta \"Topper! Sharma ji ka beta bhi jal gaya 🔥\"\n    } ya phir marks >= 60 {\n      le beta \"First class. Ghar pe khana milega.\"\n    } ya phir marks >= 33 {\n      le beta \"Pass ho gaye. Bas itna hi kaafi hai.\"\n    } warna {\n      le beta \"Fail. Chappal ready rakho 🩴\"\n    }\n  }\n\n  har ek m mein [95, 72, 40, 12] {\n    chillao m, \"->\", result(m)\n  }\nkhatam tata bye bye\n"
+  "src": "// Scene ye hai — exam result wala if/else\nshuru karte hai\n  jugaad result(marks) {\n    scene ye hai marks >= 90 {\n      le beta \"Topper! Sharma ji ka beta bhi jal gaya\"\n    } ya phir marks >= 60 {\n      le beta \"First class. Ghar pe khana milega.\"\n    } ya phir marks >= 33 {\n      le beta \"Pass ho gaye. Bas itna hi kaafi hai.\"\n    } warna {\n      le beta \"Fail. Chappal ready rakho\"\n    }\n  }\n\n  har ek m mein [95, 72, 40, 12] {\n    chillao m, \"->\", result(m)\n  }\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
@@ -33,7 +33,7 @@ window.YAAR_EXAMPLES = [
   "group": "basics",
   "key": "basics-06_countdown",
   "title": "countdown",
-  "src": "// Jab tak hai jaan — while loop, break aur continue\nshuru karte hai\n  maan lo rocket = 10\n  jab tak hai jaan rocket > 0 {\n    rocket -= 1\n    scene ye hai rocket % 2 == 1 { koi na }      // odd numbers skip\n    scene ye hai rocket == 2 {\n      chillao \"Abort! Mummy ne khaane pe bulaya 🍛\"\n      chal nikal\n    }\n    chillao \"T-minus\", rocket\n  }\n\n  // classic ginti karo loop\n  ginti karo (maan lo i = 3; i >= 1; i -= 1) {\n    chillao i + \"...\"\n  }\n  chillao \"Launch! 🚀\"\nkhatam tata bye bye\n"
+  "src": "// Jab tak hai jaan — while loop, break aur continue\nshuru karte hai\n  maan lo rocket = 10\n  jab tak hai jaan rocket > 0 {\n    rocket -= 1\n    scene ye hai rocket % 2 == 1 { koi na }      // odd numbers skip\n    scene ye hai rocket == 2 {\n      chillao \"Abort! Mummy ne khaane pe bulaya\"\n      chal nikal\n    }\n    chillao \"T-minus\", rocket\n  }\n\n  // classic ginti karo loop\n  ginti karo (maan lo i = 3; i >= 1; i -= 1) {\n    chillao i + \"...\"\n  }\n  chillao \"Launch!\"\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
@@ -45,13 +45,13 @@ window.YAAR_EXAMPLES = [
   "group": "basics",
   "key": "basics-08_palindrome",
   "title": "palindrome",
-  "src": "// Palindrome — ulta seedha ek jaisa?\nshuru karte hai\n  har ek shabd_ mein [\"naman\", \"yaar\", \"malayalam\", \"chai\"] {\n    scene ye hai shabd_ == ulta(shabd_) {\n      chillao shabd_, \"-> palindrome hai! ✅\"\n    } warna {\n      chillao shabd_, \"-> nahi hai (ulta:\", ulta(shabd_) + \")\"\n    }\n  }\nkhatam tata bye bye\n"
+  "src": "// Palindrome — ulta seedha ek jaisa?\nshuru karte hai\n  har ek shabd_ mein [\"naman\", \"yaar\", \"malayalam\", \"chai\"] {\n    scene ye hai shabd_ == ulta(shabd_) {\n      chillao shabd_, \"-> palindrome hai!\"\n    } warna {\n      chillao shabd_, \"-> nahi hai (ulta:\", ulta(shabd_) + \")\"\n    }\n  }\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
   "key": "basics-09_chai_bill",
   "title": "chai bill",
-  "src": "// Chai tapri ka bill — potli (dictionary) ka kamaal\nshuru karte hai\n  maan lo menu = { \"Cutting chai\": 15, \"Bun maska\": 30, \"Vada pav\": 25, \"Maggi\": 50 }\n  maan lo order = [\"Cutting chai\", \"Cutting chai\", \"Vada pav\", \"Pizza\"]\n  maan lo total = 0\n\n  har ek item mein order {\n    scene ye hai !hai_kya(menu, item) {\n      chillao item + \": bhai yeh tapri hai, restaurant nahi 😤\"\n      koi na\n    }\n    total += menu[item]\n    chillao item + \": Rs \" + menu[item]\n  }\n  chillao \"-\" * 24\n  chillao \"Total: Rs \" + total\n  chillao \"Udhaar chalega?\", total < 100\nkhatam tata bye bye\n"
+  "src": "// Chai tapri ka bill — potli (dictionary) ka kamaal\nshuru karte hai\n  maan lo menu = { \"Cutting chai\": 15, \"Bun maska\": 30, \"Vada pav\": 25, \"Maggi\": 50 }\n  maan lo order = [\"Cutting chai\", \"Cutting chai\", \"Vada pav\", \"Pizza\"]\n  maan lo total = 0\n\n  har ek item mein order {\n    scene ye hai !hai_kya(menu, item) {\n      chillao item + \": bhai yeh tapri hai, restaurant nahi\"\n      koi na\n    }\n    total += menu[item]\n    chillao item + \": Rs \" + menu[item]\n  }\n  chillao \"-\" * 24\n  chillao \"Total: Rs \" + total\n  chillao \"Udhaar chalega?\", total < 100\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
@@ -63,7 +63,7 @@ window.YAAR_EXAMPLES = [
   "group": "basics",
   "key": "basics-11_guess_game",
   "title": "guess game",
-  "src": "// Number guessing game — terminal mein: node bin/yaar.js examples/basics/11_guess_game.yaar\nshuru karte hai\n  maan lo secret = kismat(1, 50)\n  maan lo koshish = 0\n  chillao \"Maine 1 se 50 ke beech ek number socha hai. Guess karo!\"\n\n  jab tak hai jaan pakka {\n    maan lo jawab = batao(\"Tumhara guess: \")\n    scene ye hai jawab == khaali peeli {\n      chillao \"Chalo koi na, number tha\", secret\n      chal nikal\n    }\n    maan lo guess = sankhya(jawab)\n    koshish += 1\n    scene ye hai guess == secret {\n      chillao \"Ye hui na baat! \" + koshish + \" koshish mein pakad liya! 🎉\"\n      chal nikal\n    } ya phir guess < secret {\n      chillao \"Thoda upar socho ⬆️\"\n    } warna {\n      chillao \"Thoda neeche aao ⬇️\"\n    }\n  }\nkhatam tata bye bye\n"
+  "src": "// Number guessing game — terminal mein: node bin/yaar.js examples/basics/11_guess_game.yaar\nshuru karte hai\n  maan lo secret = kismat(1, 50)\n  maan lo koshish = 0\n  chillao \"Maine 1 se 50 ke beech ek number socha hai. Guess karo!\"\n\n  jab tak hai jaan pakka {\n    maan lo jawab = batao(\"Tumhara guess: \")\n    scene ye hai jawab == khaali peeli {\n      chillao \"Chalo koi na, number tha\", secret\n      chal nikal\n    }\n    maan lo guess = sankhya(jawab)\n    koshish += 1\n    scene ye hai guess == secret {\n      chillao \"Ye hui na baat! \" + koshish + \" koshish mein pakad liya!\"\n      chal nikal\n    } ya phir guess < secret {\n      chillao \"Thoda upar socho\"\n    } warna {\n      chillao \"Thoda neeche aao\"\n    }\n  }\nkhatam tata bye bye\n"
  },
  {
   "group": "basics",
@@ -75,7 +75,7 @@ window.YAAR_EXAMPLES = [
   "group": "dsa",
   "key": "dsa-01_binary_search",
   "title": "binary search",
-  "src": "// Binary search — O(log n). Aadha kaato, aadha chhodo.\nshuru karte hai\n  jugaad binary_search(arr, target) {\n    maan lo low = 0\n    maan lo high = lambai(arr) - 1\n    jab tak hai jaan low <= high {\n      maan lo mid = neeche((low + high) / 2)\n      scene ye hai arr[mid] == target {\n        le beta mid\n      } ya phir arr[mid] < target {\n        low = mid + 1\n      } warna {\n        high = mid - 1\n      }\n    }\n    le beta -1\n  }\n\n  maan lo marks = [12, 23, 35, 47, 58, 69, 71, 84, 92]\n  chillao \"47 mila index pe:\", binary_search(marks, 47)\n  chillao \"100 mila index pe:\", binary_search(marks, 100), \"(-1 = nahi mila, dil toot gaya 💔)\"\nkhatam tata bye bye\n"
+  "src": "// Binary search — O(log n). Aadha kaato, aadha chhodo.\nshuru karte hai\n  jugaad binary_search(arr, target) {\n    maan lo low = 0\n    maan lo high = lambai(arr) - 1\n    jab tak hai jaan low <= high {\n      maan lo mid = neeche((low + high) / 2)\n      scene ye hai arr[mid] == target {\n        le beta mid\n      } ya phir arr[mid] < target {\n        low = mid + 1\n      } warna {\n        high = mid - 1\n      }\n    }\n    le beta -1\n  }\n\n  maan lo marks = [12, 23, 35, 47, 58, 69, 71, 84, 92]\n  chillao \"47 mila index pe:\", binary_search(marks, 47)\n  chillao \"100 mila index pe:\", binary_search(marks, 100), \"(-1 = nahi mila, dil toot gaya)\"\nkhatam tata bye bye\n"
  },
  {
   "group": "dsa",

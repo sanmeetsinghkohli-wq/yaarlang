@@ -6,7 +6,7 @@ shuru karte hai
 
   har ek item mein order {
     scene ye hai !hai_kya(menu, item) {
-      chillao item + ": bhai yeh tapri hai, restaurant nahi 😤"
+      chillao item + ": bhai yeh tapri hai, restaurant nahi"
       koi na
     }
     total += menu[item]

@@ -5,7 +5,7 @@ shuru karte hai
     rocket -= 1
     scene ye hai rocket % 2 == 1 { koi na }      // odd numbers skip
     scene ye hai rocket == 2 {
-      chillao "Abort! Mummy ne khaane pe bulaya 🍛"
+      chillao "Abort! Mummy ne khaane pe bulaya"
       chal nikal
     }
     chillao "T-minus", rocket
@@ -15,5 +15,5 @@ shuru karte hai
   ginti karo (maan lo i = 3; i >= 1; i -= 1) {
     chillao i + "..."
   }
-  chillao "Launch! 🚀"
+  chillao "Launch!"
 khatam tata bye bye

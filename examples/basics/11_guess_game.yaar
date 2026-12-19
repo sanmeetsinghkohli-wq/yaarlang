@@ -13,12 +13,12 @@ shuru karte hai
     maan lo guess = sankhya(jawab)
     koshish += 1
     scene ye hai guess == secret {
-      chillao "Ye hui na baat! " + koshish + " koshish mein pakad liya! 🎉"
+      chillao "Ye hui na baat! " + koshish + " koshish mein pakad liya!"
       chal nikal
     } ya phir guess < secret {
-      chillao "Thoda upar socho ⬆️"
+      chillao "Thoda upar socho"
     } warna {
-      chillao "Thoda neeche aao ⬇️"
+      chillao "Thoda neeche aao"
     }
   }
 khatam tata bye bye

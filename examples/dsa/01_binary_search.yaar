@@ -18,5 +18,5 @@ shuru karte hai
 
   maan lo marks = [12, 23, 35, 47, 58, 69, 71, 84, 92]
   chillao "47 mila index pe:", binary_search(marks, 47)
-  chillao "100 mila index pe:", binary_search(marks, 100), "(-1 = nahi mila, dil toot gaya 💔)"
+  chillao "100 mila index pe:", binary_search(marks, 100), "(-1 = nahi mila, dil toot gaya)"
 khatam tata bye bye

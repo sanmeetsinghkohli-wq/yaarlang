@@ -181,15 +181,20 @@ const dsa = examples('dsa');
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>YaarLang 2.0 launch guide</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Baloo 2";font-weight:600 800;src:url("fonts/baloo-2-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;src:url("fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url("fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;src:url("fonts/inter-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;src:url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2")}
 @page{size:A4;margin:16mm 15mm 18mm}
 @page:first{margin:0}
 :root{--sun:#ffd23f;--ink:#1a1220;--pink:#b5179e;--hot:#ff6ad5;--teal:#0b7a75;--ed:#1d1022;--paper:#fff;--soft:#fff4c7}
 *{box-sizing:border-box}
 pre,code,.say,pre *,code *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0!important}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font:10.5pt/1.5 Inter,"Segoe UI",system-ui,"Segoe UI Emoji",sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;font:10.5pt/1.5 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3{font-family:"Baloo 2","Segoe UI",sans-serif;line-height:1.05;margin:0}
 h2{font-size:28pt;font-weight:800;margin:0 0 4mm}
 h2 small{display:block;font:600 11pt Inter,sans-serif;color:var(--pink);margin-top:2mm}
@@ -222,7 +227,7 @@ pre.code{padding:3mm 4mm;font:9pt/1.5 "JetBrains Mono",Consolas,monospace}
 pre.code.small{font-size:8.5pt;padding:2mm 3mm;background:var(--ed);color:#f6e9ff;border-radius:2mm}
 .out{border-top:0.4mm dashed #ffffff33}
 .out .lbl{font:700 7.5pt Inter,sans-serif;color:var(--sun);padding:1.6mm 4mm 0}
-.out pre{padding:1mm 4mm 3mm;font:9pt/1.5 "JetBrains Mono",Consolas,"Segoe UI Emoji",monospace;color:#c8f7ef}
+.out pre{padding:1mm 4mm 3mm;font:9pt/1.5 "JetBrains Mono",Consolas,monospace;color:#c8f7ef}
 .e{color:#ff9a9a}
 .k{color:#ff6ad5;font-weight:600}.s{color:#ffd23f}.n{color:#4fd1c5}.c{color:#a993b5;font-style:italic}.b{color:#9fb8ff}
 
@@ -238,7 +243,7 @@ pre.code.small{font-size:8.5pt;padding:2mm 3mm;background:var(--ed);color:#f6e9f
 .meme .no{opacity:.45;text-decoration:line-through}
 .meme .yes{color:var(--pink);font-weight:700}
 .brain .row{grid-template-columns:22mm 1fr}
-.brain .lvl{font-size:16pt;text-align:center}
+.brain .lvl{font:800 11pt "Baloo 2",sans-serif;color:var(--pink)}
 table{width:100%;border-collapse:collapse;margin:2mm 0 5mm;font-size:9.5pt;break-inside:auto}
 th{text-align:left;background:var(--ink);color:var(--sun);padding:2mm 3mm;font-weight:700}
 td{padding:1.8mm 3mm;border-bottom:0.3mm solid #1a122022;vertical-align:top}
@@ -277,9 +282,9 @@ td code{color:var(--pink);font-weight:600}
   <h1>Yaar<span>Lang</span></h1>
   <div class="sub">The meme programming language. Coding, but make it dosti.</div>
   <p class="pitch">Hinglish meme phrases as keywords, a real interpreter underneath, enough power to solve DSA questions, and error messages that roast you like your best friend would.</p>
-  ${codeBox(wrap('chillao "Namaste Duniya! 🙏"'), { title: 'namaste.yaar' })}
+  ${codeBox(wrap('chillao "Namaste Duniya!"'), { title: 'namaste.yaar' })}
   <div class="stickers"><span class="sticker">100% desi</span><span class="sticker">DSA ready</span><span class="sticker">Errors that roast you</span><span class="sticker">Runs in your browser</span><span class="sticker">Zero dependencies</span></div>
-  <div class="foot"><span>Language guide · syntax · built-ins · ${basics.length + dsa.length} example programs</span><span>Toh chaliye… shuru karte hai 🎬</span></div>
+  <div class="foot"><span>Language guide · syntax · built-ins · ${basics.length + dsa.length} example programs</span><span>Toh chaliye… shuru karte hai</span></div>
 </section>
 
 <section>
@@ -299,17 +304,17 @@ td code{color:var(--pink);font-weight:600}
   <h2>A language that talks like your group chat</h2>
   <p>YaarLang is a small, real programming language: it has variables, conditions, four kinds of loops, functions with closures and recursion, lists, dictionaries, sorting and enough built-ins to write binary search, BFS, Dijkstra or dynamic programming. The only difference? Every keyword is a meme phrase you already know.</p>
   <div class="cols">
-    <div class="card"><h3>😂 Meme syntax</h3><p>Programs start with <code>shuru karte hai</code>, end with <code>khatam tata bye bye</code>. Print is <code>chillao</code>, functions are <code>jugaad</code>, return is <code>le beta</code>.</p></div>
-    <div class="card"><h3>🧠 DSA ready</h3><p>Stacks, queues, hashmaps (potli), 2D arrays (dabba), slicing, custom sorting, infinity (anant) and deep recursion.</p></div>
-    <div class="card"><h3>🔥 Roast-style errors</h3><p>Typos get <em>"Kaun hai ye log?"</em> plus a "did you mean" hint. Every error has the line number.</p></div>
-    <div class="card"><h3>🌐 Runs everywhere</h3><p>One small JavaScript interpreter: command line, REPL, and the in-browser playground.</p></div>
+    <div class="card"><h3>Meme syntax</h3><p>Programs start with <code>shuru karte hai</code>, end with <code>khatam tata bye bye</code>. Print is <code>chillao</code>, functions are <code>jugaad</code>, return is <code>le beta</code>.</p></div>
+    <div class="card"><h3>DSA ready</h3><p>Stacks, queues, hashmaps (potli), 2D arrays (dabba), slicing, custom sorting, infinity (anant) and deep recursion.</p></div>
+    <div class="card"><h3>Roast-style errors</h3><p>Typos get <em>"Kaun hai ye log?"</em> plus a "did you mean" hint. Every error has the line number.</p></div>
+    <div class="card"><h3>Runs everywhere</h3><p>One small JavaScript interpreter: command line, REPL, and the in-browser playground.</p></div>
   </div>
 
   <div class="meme brain">
-    <div class="row"><span class="lvl">🧠</span><span class="say no">System.out.println("hi");</span></div>
-    <div class="row"><span class="lvl">💡</span><span class="say no">console.log("hi")</span></div>
-    <div class="row"><span class="lvl">✨</span><span class="say no">print("hi")</span></div>
-    <div class="row"><span class="lvl">🌌</span><span class="say yes">chillao "hi"</span></div>
+    <div class="row"><span class="lvl">Lvl 1</span><span class="say no">System.out.println("hi");</span></div>
+    <div class="row"><span class="lvl">Lvl 2</span><span class="say no">console.log("hi")</span></div>
+    <div class="row"><span class="lvl">Lvl 3</span><span class="say no">print("hi")</span></div>
+    <div class="row"><span class="lvl">Lvl 4</span><span class="say yes">chillao "hi"</span></div>
   </div>
 
   <h3 style="margin-top:5mm">Install &amp; run</h3>
@@ -366,7 +371,7 @@ td code{color:var(--pink);font-weight:600}
   <span class="kicker">5 · CONTROL FLOW</span>
   <h2>Conditions: scene ye hai</h2>
   <p>Brackets around the condition are optional. Chain as many <code>ya phir</code> as you want; <code>warna</code> catches the rest.</p>
-  ${snip('maan lo chai_cups = 4\nscene ye hai chai_cups == 0 {\n  chillao "Neend aa rahi hai 😴"\n} ya phir chai_cups <= 2 {\n  chillao "Normal insaan"\n} ya phir (chai_cups <= 5) {\n  chillao "Engineering student detected 🎓"\n} warna {\n  chillao "Bhai doctor ko dikhao"\n}')}
+  ${snip('maan lo chai_cups = 4\nscene ye hai chai_cups == 0 {\n  chillao "Neend aa rahi hai"\n} ya phir chai_cups <= 2 {\n  chillao "Normal insaan"\n} ya phir (chai_cups <= 5) {\n  chillao "Engineering student detected"\n} warna {\n  chillao "Bhai doctor ko dikhao"\n}')}
   <h2 style="margin-top:5mm">Loops: all four of them</h2>
   <div class="cols">
     <div>${snip('// 1. while\nmaan lo i = 3\njab tak hai jaan i > 0 {\n  chillao "jaan:", i\n  i -= 1\n}')}</div>
@@ -460,7 +465,7 @@ td code{color:var(--pink);font-weight:600}
     ].map(([c, d]) => `<div><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}
   </div>
   <div class="end">
-    <h2>Khatam, tata, bye bye 👋</h2>
+    <h2>Khatam, tata, bye bye</h2>
     <pre class="code">${hl('jab tak hai jaan pakka {\n  chillao "code karo"\n  chillao "chai piyo"\n  koi na\n}')}</pre>
     <p>Ab jao, kuch bada banao. And when the compiler roasts you — koi na.</p>
     <p class="small" style="color:#d9c6e6">YaarLang ${Y.version} · inspired by the desi toy-language wave (shoutout to Bhailang) · made with chai</p>
@@ -468,7 +473,9 @@ td code{color:var(--pink);font-weight:600}
 </section>
 </body></html>`;
 
-fs.writeFileSync(path.join(__dirname, 'guide.html'), html);
+// Emoji become slow Type 3 fonts in Chrome-made PDFs, so keep them out.
+const EMOJI = /[ ]?[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
+fs.writeFileSync(path.join(__dirname, 'guide.html'), html.replace(EMOJI, ''));
 console.log('wrote docs/guide.html');
 
 // ---------- PDF via headless Edge / Chrome
